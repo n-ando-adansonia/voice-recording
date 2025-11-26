@@ -30,18 +30,18 @@ if (!SpeechRecognition) {
 
   recognition.onstart = () => {
     isRecording = true;
-    toggleText.textContent = 'Stop';
+    toggleText.textContent = '停止';
     toggleBtn.classList.add('recording');
     statusIndicator.classList.add('recording');
-    statusIndicator.querySelector('.status-text').textContent = 'Recording...';
+    statusIndicator.querySelector('.status-text').textContent = '録音中...';
   };
 
   recognition.onend = () => {
     isRecording = false;
-    toggleText.textContent = 'Start';
+    toggleText.textContent = '開始';
     toggleBtn.classList.remove('recording');
     statusIndicator.classList.remove('recording');
-    statusIndicator.querySelector('.status-text').textContent = 'Ready';
+    statusIndicator.querySelector('.status-text').textContent = '準備完了';
   };
 
   recognition.onresult = (event) => {
@@ -58,12 +58,12 @@ if (!SpeechRecognition) {
 
     // Append final results to the textarea
     if (finalTranscript) {
-        // Add a newline if there is already text and we are appending
-        const currentText = transcriptArea.value;
-        transcriptArea.value = currentText + (currentText && !currentText.endsWith('\n') ? '\n' : '') + finalTranscript;
-        transcriptArea.scrollTop = transcriptArea.scrollHeight;
+      // Add a newline if there is already text and we are appending
+      const currentText = transcriptArea.value;
+      transcriptArea.value = currentText + (currentText && !currentText.endsWith('\n') ? '\n' : '') + finalTranscript;
+      transcriptArea.scrollTop = transcriptArea.scrollHeight;
     }
-    
+
     // Note: We are not displaying interim results in the textarea to avoid flickering/duplication issues 
     // in this simple implementation, but the API provides them. 
     // If we wanted to show them, we'd need a separate UI element or complex cursor management.
@@ -72,13 +72,13 @@ if (!SpeechRecognition) {
   recognition.onerror = (event) => {
     console.error('Speech recognition error', event.error);
     if (event.error === 'not-allowed') {
-        alert('Microphone access denied. Please allow microphone access to use this feature.');
+      alert('マイクへのアクセスが拒否されました。この機能を使用するにはマイクへのアクセスを許可してください。');
     }
     isRecording = false;
-    toggleText.textContent = 'Start';
+    toggleText.textContent = '開始';
     toggleBtn.classList.remove('recording');
     statusIndicator.classList.remove('recording');
-    statusIndicator.querySelector('.status-text').textContent = 'Error';
+    statusIndicator.querySelector('.status-text').textContent = 'エラー';
   };
 }
 
@@ -89,18 +89,18 @@ copyBtn.addEventListener('click', async () => {
 
   try {
     await navigator.clipboard.writeText(text);
-    
+
     // Visual feedback
     const originalText = copyBtn.querySelector('span').textContent;
-    copyBtn.querySelector('span').textContent = 'Copied!';
+    copyBtn.querySelector('span').textContent = 'コピー完了！';
     copyBtn.classList.add('success');
-    
+
     setTimeout(() => {
       copyBtn.querySelector('span').textContent = originalText;
       copyBtn.classList.remove('success');
     }, 2000);
   } catch (err) {
     console.error('Failed to copy text: ', err);
-    alert('Failed to copy text to clipboard.');
+    alert('テキストのコピーに失敗しました。');
   }
 });

@@ -1,13 +1,26 @@
+/* Google Drive Style Design System */
 :root {
-  --bg-color: #0f172a;
-  --text-color: #e2e8f0;
-  --accent-color: #38bdf8;
-  --accent-glow: rgba(56, 189, 248, 0.5);
-  --glass-bg: rgba(30, 41, 59, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --secondary-bg: #1e293b;
-  --success-color: #4ade80;
-  --error-color: #f87171;
+  --google-blue: #1a73e8;
+  --google-blue-hover: #1765cc;
+  --google-blue-light: #e8f0fe;
+  --google-red: #d93025;
+  --google-red-hover: #c5221f;
+  --google-gray-50: #f8f9fa;
+  --google-gray-100: #f1f3f4;
+  --google-gray-200: #e8eaed;
+  --google-gray-300: #dadce0;
+  --google-gray-400: #bdc1c6;
+  --google-gray-500: #9aa0a6;
+  --google-gray-600: #80868b;
+  --google-gray-700: #5f6368;
+  --google-gray-800: #3c4043;
+  --google-gray-900: #202124;
+
+  --bg-color: #ffffff;
+  --text-color: var(--google-gray-900);
+  --text-secondary: var(--google-gray-700);
+  --border-color: var(--google-gray-300);
+  --hover-bg: var(--google-gray-50);
 }
 
 * {
@@ -17,168 +30,244 @@
 }
 
 body {
-  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  font-family: 'Google Sans', 'Roboto', 'Inter', 'Noto Sans JP', sans-serif;
   background-color: var(--bg-color);
   color: var(--text-color);
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden; /* Prevent scrollbars if possible */
+  overflow: hidden;
 }
 
 #app {
   width: 100%;
-  max-width: 800px;
-  padding: 2rem;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  height: 100vh;
 }
 
+/* Google Drive-style Header */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--glass-border);
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  height: 64px;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  background: linear-gradient(to right, var(--accent-color), #818cf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--google-gray-700);
+  letter-spacing: 0;
 }
 
 .status-indicator {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: #94a3b8;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background-color: var(--google-gray-100);
+  transition: background-color 0.2s ease;
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #94a3b8;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: var(--google-gray-500);
+  transition: background-color 0.3s ease;
+}
+
+.status-indicator.recording {
+  background-color: #fce8e6;
 }
 
 .status-indicator.recording .status-dot {
-  background-color: var(--error-color);
-  box-shadow: 0 0 8px var(--error-color);
+  background-color: var(--google-red);
   animation: pulse 1.5s infinite;
 }
 
 .status-indicator.recording .status-text {
-  color: var(--text-color);
+  color: var(--google-red);
+  font-weight: 500;
 }
 
 @keyframes pulse {
-  0% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.2); }
-  100% { opacity: 1; transform: scale(1); }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
+/* Main Content Area */
 main {
   flex: 1;
   display: flex;
   flex-direction: column;
+  padding: 24px;
+  overflow: hidden;
+  background-color: var(--google-gray-50);
 }
 
-.glass-container {
+.content-container {
   flex: 1;
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 1rem;
-  padding: 1.5rem;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.document-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.document-title {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 textarea {
   flex: 1;
-  background: transparent;
+  background: var(--bg-color);
   border: none;
   resize: none;
   color: var(--text-color);
-  font-size: 1.125rem;
+  font-size: 14px;
   line-height: 1.6;
-  font-family: inherit;
+  font-family: 'Roboto', 'Inter', 'Noto Sans JP', sans-serif;
   outline: none;
+  padding: 24px;
 }
 
 textarea::placeholder {
-  color: #475569;
+  color: var(--google-gray-500);
 }
 
+/* Google Drive-style Controls */
 .controls {
   display: flex;
-  gap: 1rem;
+  gap: 8px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-color);
   justify-content: flex-end;
 }
 
 .btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
+  gap: 8px;
+  padding: 8px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   border: none;
-  font-family: inherit;
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  letter-spacing: 0.25px;
+  height: 36px;
+}
+
+.btn:focus {
+  outline: none;
 }
 
 .btn-primary {
-  background: var(--accent-color);
-  color: #0f172a;
+  background-color: var(--google-blue);
+  color: white;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 
 .btn-primary:hover {
-  background: #0ea5e9;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px var(--accent-glow);
+  background-color: var(--google-blue-hover);
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  background-color: #1557b0;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 
 .btn-primary.recording {
-  background: var(--error-color);
-  color: white;
-  box-shadow: 0 4px 12px rgba(248, 113, 113, 0.4);
+  background-color: var(--google-red);
+}
+
+.btn-primary.recording:hover {
+  background-color: var(--google-red-hover);
 }
 
 .btn-secondary {
-  background: var(--secondary-bg);
-  color: var(--text-color);
-  border: 1px solid var(--glass-border);
+  background-color: transparent;
+  color: var(--google-blue);
+  border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background: #334155;
+  background-color: var(--google-blue-light);
+}
+
+.btn-secondary:active {
+  background-color: #d2e3fc;
+}
+
+/* Icon styling */
+.btn svg {
+  width: 18px;
+  height: 18px;
 }
 
 footer {
   text-align: center;
-  font-size: 0.75rem;
-  color: #64748b;
+  padding: 12px;
+  font-size: 12px;
+  color: var(--google-gray-600);
+  background-color: var(--bg-color);
 }
 
-/* Scrollbar styling */
+/* Scrollbar styling - Google style */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
@@ -186,10 +275,30 @@ footer {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background-color: var(--google-gray-400);
+  border-radius: 6px;
+  border: 3px solid var(--bg-color);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background-color: var(--google-gray-500);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header {
+    padding: 8px 16px;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .controls {
+    padding: 12px 16px;
+  }
+
+  textarea {
+    padding: 16px;
+  }
 }
